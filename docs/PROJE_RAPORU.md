@@ -7,7 +7,7 @@
 | Alan | Bilgi |
 | :--- | :--- |
 | **Ders** | YMH 219 — Nesne Tabanlı Programlama (2. Sınıf) |
-| **Proje Adı** | **AquaServis — Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu** |
+| **Proje Adı** | **CrystalPure — Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu** |
 | **Öğrenci Adı Soyadı** | Gürkan Özkan *(gerekirse ad-soyad ve öğrenci numaranızı güncelleyin)* |
 | **Öğrenci Numarası** | `[Öğrenci Numaranızı Yazınız]` |
 | **Geliştirme Ortamı** | Visual Studio 2026 & C# (.NET 10 Windows Forms) |
@@ -69,10 +69,10 @@ erDiagram
 ## 5. Sınıf Yapısı ve Mimari (UML & OOP Kararları)
 
 Uygulama 4 ana katman + 1 test projesinden oluşur:
-- **`AquaServis.Core`**: Varlıklar, soyut sınıflar, enum'lar, DTO'lar, arayüzler ve özel istisnalar (hiçbir dış pakete bağımlı değildir).
-- **`AquaServis.Data`**: `AquaServisDbContext`, Generic `Repository<T>`, `UnitOfWork`, `DatabaseInitializer`.
-- **`AquaServis.Business`**: İş kuralları servisleri, Strateji Deseni fiyatlandırma motoru, ML.NET ve çok sağlayıcılı AI orkestratörü.
-- **`AquaServis.UI`**: DevExpress WinForms arayüzü ve `XtraReport`.
+- **`CrystalPure.Core`**: Varlıklar, soyut sınıflar, enum'lar, DTO'lar, arayüzler ve özel istisnalar (hiçbir dış pakete bağımlı değildir).
+- **`CrystalPure.Data`**: `CrystalPureDbContext`, Generic `Repository<T>`, `UnitOfWork`, `DatabaseInitializer`.
+- **`CrystalPure.Business`**: İş kuralları servisleri, Strateji Deseni fiyatlandırma motoru, ML.NET ve çok sağlayıcılı AI orkestratörü.
+- **`CrystalPure.UI`**: DevExpress WinForms arayüzü ve `XtraReport`.
 
 ### Sınıf Diyagramı (UML)
 
@@ -162,7 +162,7 @@ classDiagram
 3. **Cihaz & Periyodik Bakım Takibi:** Kırmızı/sarı koşullu satır vurgusu ve TDS değerleri.
 4. **Servis İş Emri & Canlı Ücret Önizleme + XtraReport:** Parça sepeti, polimorfik tarife hesaplaması, TDS tamamlama, tahsilat ve A4 Teknik Servis Formu önizlemesi.
 5. **Filtre & Parça Stok Yönetimi:** Kritik stok uyarıları ve hızlı stok giriş/çıkış butonları.
-6. **ML.NET Bakım Riski Tahmini & AquaAI Asistanı:** Risk sınıflandırması (% güven skoru, tahmini kalan güvenli gün) ve doğal dil soru-cevap ekranı.
+6. **ML.NET Bakım Riski Tahmini & CrystalAI Asistanı:** Risk sınıflandırması (% güven skoru, tahmini kalan güvenli gün) ve doğal dil soru-cevap ekranı.
 
 ---
 
@@ -179,7 +179,7 @@ classDiagram
 
 ## 8. Sonuç, GitHub Bağlantısı, Kaynaklar ve Akademik Dürüstlük
 
-**Sonuç:** AquaServis projesi, su arıtma servis işletmelerinin uçtan uca tüm müşteri, cihaz, bakım, stok, finans ve akıllı öngörü süreçlerini kapsayan, 10/10 birim/entegrasyon testi geçen ve föydeki tüm teknik ve OOP gereksinimlerini karşılayan tam işlevsel bir masaüstü uygulamasıdır.
+**Sonuç:** CrystalPure projesi, su arıtma servis işletmelerinin uçtan uca tüm müşteri, cihaz, bakım, stok, finans ve akıllı öngörü süreçlerini kapsayan, 10/10 birim/entegrasyon testi geçen ve föydeki tüm teknik ve OOP gereksinimlerini karşılayan tam işlevsel bir masaüstü uygulamasıdır.
 
 - **GitHub Deposu:** https://github.com/grknozkan/YMH219-SuAritmaOtomasyonu
 

@@ -1,4 +1,4 @@
-# 💧 AquaServis — Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu
+# 💧 CrystalPure — Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu
 
 **YMH 219 Nesne Tabanlı Programlama (2. Sınıf) Dönem Projesi**
 
@@ -20,7 +20,7 @@ Su arıtma cihazı satışı, montajı, periyodik filtre bakımı, su kalitesi (
 - **Raporlama & Dışa Aktarma:** DevExpress `XtraReport` ile A4 Teknik Servis Formu önizleme/yazdırma; tüm tablolardan tek tıkla **Excel (`.xlsx`)** ve **PDF** dışa aktarma.
 - **Yapay Zeka Entegrasyonu (İki Katmanlı):**
   1. **Yerel Makine Öğrenmesi (ML.NET 4.0):** `SdcaMaximumEntropy` (çok sınıflı bakım riski sınıflandırması: *Düşük / Orta / Yüksek / Kritik*) + `SdcaRegression` (kalan güvenli filtre günü tahmini). Tamamen çevrimdışı ve API anahtarsız çalışır.
-  2. **AquaAI Sohbet ve Teşhis Asistanı (`HttpClient`):** Google Gemini, OpenAI-uyumlu API ve yerel Ollama desteği + API anahtarı/internet olmadığında canlı SQLite verileriyle çalışan **Yerel Akıllı Motor** (otomatik fallback).
+  2. **CrystalAI Sohbet ve Teşhis Asistanı (`HttpClient`):** Google Gemini, OpenAI-uyumlu API ve yerel Ollama desteği + API anahtarı/internet olmadığında canlı SQLite verileriyle çalışan **Yerel Akıllı Motor** (otomatik fallback).
 
 ---
 
@@ -28,14 +28,14 @@ Su arıtma cihazı satışı, montajı, periyodik filtre bakımı, su kalitesi (
 
 ```text
 YMH219-SuAritmaOtomasyonu/
-├── AquaServis.slnx
+├── CrystalPure.slnx
 ├── src/
-│   ├── AquaServis.Core/          # Varlıklar (Entities), Soyut Sınıflar, Enums, DTOs, Özel İstisnalar, Arayüzler
-│   ├── AquaServis.Data/          # EF Core SQLite DbContext, Fluent API, Generic Repository<T>, UnitOfWork, SeedData
-│   ├── AquaServis.Business/      # İş Servisleri, Polimorfik Fiyat Stratejileri, ML.NET & Çok Sağlayıcılı AI Motoru
-│   └── AquaServis.UI/            # DevExpress WinForms 26.2 (RibbonForm, Accordion, Grid, Chart, XtraReport)
+│   ├── CrystalPure.Core/          # Varlıklar (Entities), Soyut Sınıflar, Enums, DTOs, Özel İstisnalar, Arayüzler
+│   ├── CrystalPure.Data/          # EF Core SQLite DbContext, Fluent API, Generic Repository<T>, UnitOfWork, SeedData
+│   ├── CrystalPure.Business/      # İş Servisleri, Polimorfik Fiyat Stratejileri, ML.NET & Çok Sağlayıcılı AI Motoru
+│   └── CrystalPure.UI/            # DevExpress WinForms 26.2 (RibbonForm, Accordion, Grid, Chart, XtraReport)
 ├── tests/
-│   └── AquaServis.Tests/         # MSTest Birim & Entegrasyon Testleri (OOP, İş Kuralları, ML.NET, AI Fallback)
+│   └── CrystalPure.Tests/         # MSTest Birim & Entegrasyon Testleri (OOP, İş Kuralları, ML.NET, AI Fallback)
 └── docs/
     ├── PROJE_RAPORU.md           # Föyde istenen 8 başlıklı yazılı proje raporu
     └── DEMO_SENARYOSU.md         # Canlı sunum & demo akış rehberi
@@ -53,7 +53,7 @@ YMH219-SuAritmaOtomasyonu/
 | **Kapsülleme (Encapsulation)** | Tüm varlıklarda `private` alanlar, `Clamp` korumaları, `StokDus()`, `StokEkle()`, `Tamamla()` | Geçersiz TDS, negatif fiyat/stok ve kontrolsüz durum geçişleri sınıf içinde engellenir. |
 | **Arayüzler (Interfaces)** | `IDogrulanabilir`, `IRepository<T>`, `IUnitOfWork`, `IServisUcretStratejisi`, `IAiSaglayici`, servis arayüzleri | Katmanlar arası gevşek bağlılık (Dependency Inversion) ve test edilebilirlik sağlar. |
 | **Generic & Koleksiyonlar** | `Repository<T> where T : BaseEntity`, `List<T>`, `Dictionary<string, decimal>`, `ICollection<T>` | Tekrarlı veri erişim kodunu ortadan kaldıran generic repository ve analitik sözlükler. |
-| **İstisna Yönetimi (Exceptions)** | `AquaServisException` → `DogrulamaException`, `YetersizStokException`, `KayitBulunamadiException`, `AiServisException` | Özel domain istisna hiyerarşisi + UI katmanında merkezi `try/catch`, kullanıcı dostu `XtraMessageBox` ve dosya günlüğü. |
+| **İstisna Yönetimi (Exceptions)** | `CrystalPureException` → `DogrulamaException`, `YetersizStokException`, `KayitBulunamadiException`, `AiServisException` | Özel domain istisna hiyerarşisi + UI katmanında merkezi `try/catch`, kullanıcı dostu `XtraMessageBox` ve dosya günlüğü. |
 
 ---
 
@@ -178,24 +178,24 @@ git clone https://github.com/grknozkan/YMH219-SuAritmaOtomasyonu.git
 cd YMH219-SuAritmaOtomasyonu
 
 # 2. Bağımlılıkları geri yükleyin ve derleyin
-dotnet restore AquaServis.slnx
-dotnet build AquaServis.slnx
+dotnet restore CrystalPure.slnx
+dotnet build CrystalPure.slnx
 
 # 3. Birim testlerini çalıştırın
-dotnet test AquaServis.slnx
+dotnet test CrystalPure.slnx
 
 # 4. Masaüstü uygulamasını başlatın
-dotnet run --project src/AquaServis.UI/AquaServis.UI.csproj
+dotnet run --project src/CrystalPure.UI/CrystalPure.UI.csproj
 ```
 
-> **Not:** İlk çalıştırmada SQLite veritabanı `%LOCALAPPDATA%\AquaServis\aquaservis.db` konumunda otomatik oluşturulur ve 8 müşteri, 8 kurulu cihaz, 10 filtre/parça, 3 teknisyen ve 8 servis kaydıyla tohumlanır.
+> **Not:** İlk çalıştırmada SQLite veritabanı `%LOCALAPPDATA%\CrystalPure\crystalpure.db` konumunda otomatik oluşturulur ve 8 müşteri, 8 kurulu cihaz, 10 filtre/parça, 3 teknisyen ve 8 servis kaydıyla tohumlanır.
 
 ### 🔐 Yapay Zeka API Anahtarı Güvenliği
 - Hiçbir API anahtarı, parola veya bağlantı dizesi kaynak koda gömülmemiştir (`.gitignore` ile hariç tutulmuştur).
-- Uygulama varsayılan olarak **API anahtarı gerektirmeden** `ML.NET` + `AquaAI Yerel Akıllı Motor` ile tam işlevsel çalışır.
+- Uygulama varsayılan olarak **API anahtarı gerektirmeden** `ML.NET` + `CrystalAI Yerel Akıllı Motor` ile tam işlevsel çalışır.
 - İsteğe bağlı olarak **Google Gemini**, **OpenAI** veya yerel **Ollama** kullanmak için:
-  - Uygulama içindeki **Yapay Zeka → AI Sağlayıcı Ayarları** penceresinden anahtarınızı girebilirsiniz (yalnızca yerel `%LOCALAPPDATA%\AquaServis\ai_settings.local.json` dosyasında saklanır), **veya**
-  - Ortam değişkeni tanımlayabilirsiniz: `AQUASERVIS_GEMINI_API_KEY` / `AQUASERVIS_OPENAI_API_KEY`.
+  - Uygulama içindeki **Yapay Zeka → AI Sağlayıcı Ayarları** penceresinden anahtarınızı girebilirsiniz (yalnızca yerel `%LOCALAPPDATA%\CrystalPure\ai_settings.local.json` dosyasında saklanır), **veya**
+  - Ortam değişkeni tanımlayabilirsiniz: `CRYSTALPURE_GEMINI_API_KEY` / `CRYSTALPURE_OPENAI_API_KEY`.
 
 ---
 

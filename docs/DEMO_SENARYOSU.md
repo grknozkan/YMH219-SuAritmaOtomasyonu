@@ -22,15 +22,15 @@ Föy Madde 6.3 doğrultusunda hocaya canlı demoda projeyi en etkili şekilde g�
 4. Oluşan iş emrinde **Tamamla & TDS** butonuna basıp Giriş/Çıkış TDS (örn. `310 → 18 ppm`) ve memnuniyet puanı girerek tamamlayın (cihazın sonraki bakım tarihi 6 ay ileri atar).
 5. **Tahsilat Al** ile ödeme kaydedin, ardından **Servis Formu (Rapor)** butonuna tıklayarak **DevExpress `XtraReport`** A4 teknik servis formunu ve PDF dışa aktarımını gösterin.
 
-## 4. Yapay Zeka (ML.NET + AquaAI Asistanı) Gösterimi (1.5 dk)
+## 4. Yapay Zeka (ML.NET + CrystalAI Asistanı) Gösterimi (1.5 dk)
 1. **ML.NET Bakım Riski** ekranına geçin:
    - `SdcaMaximumEntropy` (risk sınıflandırma) ve `SdcaRegression` (tahmini kalan güvenli gün) yerel modellerinin her cihaz için ürettiği **KRİTİK / YÜKSEK / ORTA / DÜŞÜK** analizini ve güven skorlarını gösterin.
    - Bir kritik cihaza tıklayıp **"Seçili Cihaza Bakım Aç"** ile doğrudan servis ekranına geçişi gösterin.
-2. **AquaAI Sohbet Asistanı** ekranına geçin:
+2. **CrystalAI Sohbet Asistanı** ekranına geçin:
    - **"Acil Bakım & ML Riskler"**, **"TDS 115 ppm Teşhis"** ve **"WhatsApp Hatırlatma Taslağı"** hızlı butonlarından birini çalıştırın.
    - **AI Sağlayıcı Ayarları** penceresini açıp Google Gemini / OpenAI / Ollama desteğini ve API anahtarlarının güvenlik gereği GitHub'a yüklenmeden yerel tutulduğunu vurgulayın.
 
 ## 5. Teknik Mimari, Testler & GitHub Geçmişi (1 dk)
-1. Solution Explorer'da 4 katmanı (`Core`, `Data`, `Business`, `UI`) + `AquaServis.Tests` projesini gösterin.
+1. Solution Explorer'da 4 katmanı (`Core`, `Data`, `Business`, `UI`) + `CrystalPure.Tests` projesini gösterin.
 2. Terminalde `dotnet test` çalıştırıp **10/10 testin** geçtiğini gösterin.
 3. GitHub reposundaki sıralı commit geçmişini ve `README.md` dosyasını göstererek sunumu sonlandırın.
