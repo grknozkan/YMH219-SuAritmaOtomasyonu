@@ -16,7 +16,7 @@ Dersi Proje Uygulaması ve Dokümantasyonu
 <br>
 
 **Geliştiren**  
-`[Öğrenci Numaranız]` Gürkan ÖZKAN
+250542023 Gürkan ÖZKAN
 
 <br>
 
