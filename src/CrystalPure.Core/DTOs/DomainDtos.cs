@@ -1,6 +1,6 @@
-using AquaServis.Core.Enums;
+using CrystalPure.Core.Enums;
 
-namespace AquaServis.Core.DTOs;
+namespace CrystalPure.Core.DTOs;
 
 public class DashboardOzetDto
 {

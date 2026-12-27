@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CrystalPure.Core/CrystalPure.Core.csproj" />
+    <Project Path="src/CrystalPure.Data/CrystalPure.Data.csproj" />
+    <Project Path="src/CrystalPure.Business/CrystalPure.Business.csproj" />
+    <Project Path="src/CrystalPure.UI/CrystalPure.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CrystalPure.Tests/CrystalPure.Tests.csproj" />
+  </Folder>
+</Solution>

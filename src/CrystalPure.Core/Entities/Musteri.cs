@@ -1,6 +1,6 @@
-using AquaServis.Core.Enums;
+using CrystalPure.Core.Enums;
 
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Su arıtma müşterilerinin ortak soyut sınıfı.

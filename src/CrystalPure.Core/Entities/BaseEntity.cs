@@ -1,4 +1,4 @@
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Tüm veritabanı varlıkları için ortak temel sınıf (Soyutlama / Kalıtım).

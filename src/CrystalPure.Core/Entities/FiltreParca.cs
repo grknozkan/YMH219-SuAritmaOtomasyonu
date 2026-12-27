@@ -1,7 +1,7 @@
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Filtre ve yedek parça envanterini kapsülleyen domain sınıfı.

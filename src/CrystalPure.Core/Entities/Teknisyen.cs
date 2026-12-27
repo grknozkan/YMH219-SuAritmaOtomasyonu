@@ -1,4 +1,4 @@
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Saha montaj, bakım ve arıza işlemlerini yürüten teknik personel sınıfı.

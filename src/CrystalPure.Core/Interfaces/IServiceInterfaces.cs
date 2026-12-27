@@ -1,8 +1,8 @@
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
 
-namespace AquaServis.Core.Interfaces;
+namespace CrystalPure.Core.Interfaces;
 
 public interface IMusteriService
 {

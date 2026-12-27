@@ -1,6 +1,6 @@
-using AquaServis.Core.Entities;
+using CrystalPure.Core.Entities;
 
-namespace AquaServis.Core.Interfaces;
+namespace CrystalPure.Core.Interfaces;
 
 /// <summary>
 /// Unit of Work deseni ile atomik veritabanı işlemleri sağlar.

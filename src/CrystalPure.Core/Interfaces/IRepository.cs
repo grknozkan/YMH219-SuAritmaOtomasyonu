@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using AquaServis.Core.Entities;
+using CrystalPure.Core.Entities;
 
-namespace AquaServis.Core.Interfaces;
+namespace CrystalPure.Core.Interfaces;
 
 /// <summary>
 /// Tüm veritabanı varlıkları için generic veri erişim sözleşmesi (Generic Yapı + Interface).

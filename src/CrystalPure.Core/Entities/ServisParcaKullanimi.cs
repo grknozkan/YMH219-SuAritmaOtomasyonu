@@ -1,4 +1,4 @@
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Servis kaydı ile kullanılan filtre/yedek parça arasındaki çoka-çok ilişki varlığı.

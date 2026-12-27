@@ -1,4 +1,4 @@
-namespace AquaServis.Core.Interfaces;
+namespace CrystalPure.Core.Interfaces;
 
 /// <summary>
 /// İş kurallarına göre kendi kendini doğrulayabilen varlıklar için arayüz (Interface).
@@ -11,7 +11,7 @@ public interface IDogrulanabilir
     List<string> DogrulamaHatalariniGetir();
 
     /// <summary>
-    /// Nesne geçersizse <see cref="AquaServis.Core.Exceptions.DogrulamaException"/> fırlatır.
+    /// Nesne geçersizse <see cref="CrystalPure.Core.Exceptions.DogrulamaException"/> fırlatır.
     /// </summary>
     void Dogrula();
 }

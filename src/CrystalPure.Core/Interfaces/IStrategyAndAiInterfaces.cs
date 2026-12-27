@@ -1,7 +1,7 @@
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Entities;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Entities;
 
-namespace AquaServis.Core.Interfaces;
+namespace CrystalPure.Core.Interfaces;
 
 /// <summary>
 /// Servis ücretlendirme hesaplaması için Strateji Deseni (Polymorphism) arayüzü.

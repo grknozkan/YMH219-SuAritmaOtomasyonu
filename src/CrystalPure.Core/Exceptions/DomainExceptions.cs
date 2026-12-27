@@ -1,19 +1,19 @@
-namespace AquaServis.Core.Exceptions;
+namespace CrystalPure.Core.Exceptions;
 
 /// <summary>
-/// AquaServis domain katmanı temel özel istisna sınıfı (Kalıtım).
+/// CrystalPure domain katmanı temel özel istisna sınıfı (Kalıtım).
 /// </summary>
-public class AquaServisException : Exception
+public class CrystalPureException : Exception
 {
     public string HataKodu { get; }
 
-    public AquaServisException(string mesaj, string hataKodu = "AQUA_ERR")
+    public CrystalPureException(string mesaj, string hataKodu = "CPURE_ERR")
         : base(mesaj)
     {
         HataKodu = hataKodu;
     }
 
-    public AquaServisException(string mesaj, Exception icHata, string hataKodu = "AQUA_ERR")
+    public CrystalPureException(string mesaj, Exception icHata, string hataKodu = "CPURE_ERR")
         : base(mesaj, icHata)
     {
         HataKodu = hataKodu;
@@ -23,7 +23,7 @@ public class AquaServisException : Exception
 /// <summary>
 /// Girdi ve iş kuralı doğrulama hatalarında fırlatılır.
 /// </summary>
-public sealed class DogrulamaException : AquaServisException
+public sealed class DogrulamaException : CrystalPureException
 {
     public IReadOnlyList<string> Hatalar { get; }
 
@@ -43,7 +43,7 @@ public sealed class DogrulamaException : AquaServisException
 /// <summary>
 /// İstenen kayıt veritabanında bulunamadığında fırlatılır.
 /// </summary>
-public sealed class KayitBulunamadiException : AquaServisException
+public sealed class KayitBulunamadiException : CrystalPureException
 {
     public string VarlikAdi { get; }
     public object? Anahtar { get; }
@@ -61,7 +61,7 @@ public sealed class KayitBulunamadiException : AquaServisException
 /// <summary>
 /// Parça veya filtre stok adedi yetersiz olduğunda fırlatılır.
 /// </summary>
-public sealed class YetersizStokException : AquaServisException
+public sealed class YetersizStokException : CrystalPureException
 {
     public string ParcaAdi { get; }
     public int MevcutStok { get; }
@@ -79,7 +79,7 @@ public sealed class YetersizStokException : AquaServisException
 /// <summary>
 /// Yapay zeka servis çağrılarında veya ML model eğitiminde oluşan hataları temsil eder.
 /// </summary>
-public sealed class AiServisException : AquaServisException
+public sealed class AiServisException : CrystalPureException
 {
     public AiServisException(string mesaj)
         : base(mesaj, "AI_ERR")

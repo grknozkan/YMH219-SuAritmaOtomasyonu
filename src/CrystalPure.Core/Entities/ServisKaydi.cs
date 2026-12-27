@@ -1,8 +1,8 @@
-using AquaServis.Core.Enums;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Montaj, bakım, filtre değişimi ve arıza onarımı iş emirlerini temsil eder.

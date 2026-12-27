@@ -1,4 +1,4 @@
-namespace AquaServis.Core.Enums;
+namespace CrystalPure.Core.Enums;
 
 /// <summary>
 /// Müşteri sınıflandırması (TPH kalıtım ayrıştırıcısı ile uyumludur).

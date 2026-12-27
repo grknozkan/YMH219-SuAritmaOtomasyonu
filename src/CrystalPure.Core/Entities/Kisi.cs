@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 
-namespace AquaServis.Core.Entities;
+namespace CrystalPure.Core.Entities;
 
 /// <summary>
 /// Sistemdeki tüm gerçek/tüzel iletişim kişileri (Müşteri ve Teknisyen) için soyut temel sınıf.
