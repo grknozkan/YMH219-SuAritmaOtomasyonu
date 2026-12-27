@@ -1,16 +1,44 @@
+using AquaServis.UI.Forms;
+using AquaServis.UI.Infrastructure;
+using DevExpress.LookAndFeel;
+using DevExpress.Skins;
+using DevExpress.UserSkins;
+using DevExpress.XtraEditors;
+
 namespace AquaServis.UI;
 
-static class Program
+internal static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
-    static void Main()
+    private static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+
+        WindowsFormsSettings.SetDPIAware();
+        BonusSkins.Register();
+        SkinManager.EnableFormSkins();
+        UserLookAndFeel.Default.SetSkinStyle("WXI");
+
+        AppSession? session = null;
+
+        Application.ThreadException += (_, e) => UiHelper.HataGoster(e.Exception, session, "ThreadException");
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            if (e.ExceptionObject is Exception ex)
+                UiHelper.HataGoster(ex, session, "UnhandledException");
+        };
+
+        try
+        {
+            session = new AppSession();
+            using (session)
+            {
+                Application.Run(new MainRibbonForm(session));
+            }
+        }
+        catch (Exception ex)
+        {
+            UiHelper.HataGoster(ex, session, "Startup");
+        }
+    }
 }
