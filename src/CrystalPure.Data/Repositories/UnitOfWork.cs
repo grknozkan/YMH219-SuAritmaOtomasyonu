@@ -1,18 +1,18 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Interfaces;
-using AquaServis.Data.Context;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Interfaces;
+using CrystalPure.Data.Context;
 
-namespace AquaServis.Data.Repositories;
+namespace CrystalPure.Data.Repositories;
 
 /// <summary>
 /// Tüm repository'leri tek bir DbContext işlemi altında toplayan Unit of Work implementasyonu.
 /// </summary>
 public class UnitOfWork : IUnitOfWork
 {
-    private readonly AquaServisDbContext _context;
+    private readonly CrystalPureDbContext _context;
     private bool _disposed;
 
-    public UnitOfWork(AquaServisDbContext context)
+    public UnitOfWork(CrystalPureDbContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
 

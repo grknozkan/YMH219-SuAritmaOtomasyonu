@@ -1,15 +1,15 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
-using AquaServis.Data.Context;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
+using CrystalPure.Data.Context;
 
-namespace AquaServis.Data.Seed;
+namespace CrystalPure.Data.Seed;
 
 /// <summary>
 /// Veritabanını ilk açılışta oluşturur ve gerçekçi örnek su arıtma servis verileriyle doldurur.
 /// </summary>
 public static class DatabaseInitializer
 {
-    public static void BaslatVeTohumla(AquaServisDbContext context)
+    public static void BaslatVeTohumla(CrystalPureDbContext context)
     {
         context.Database.EnsureCreated();
 
@@ -27,7 +27,7 @@ public static class DatabaseInitializer
                 Ad = "Mehmet",
                 Soyad = "Kaya",
                 Telefon = "0532 410 11 22",
-                Eposta = "mehmet.kaya@aquaservis.com",
+                Eposta = "mehmet.kaya@crystalpure.com",
                 Adres = "Çankaya Servis Merkezi",
                 Il = "Ankara",
                 Ilce = "Çankaya",
@@ -42,7 +42,7 @@ public static class DatabaseInitializer
                 Ad = "Emre",
                 Soyad = "Demir",
                 Telefon = "0533 520 33 44",
-                Eposta = "emre.demir@aquaservis.com",
+                Eposta = "emre.demir@crystalpure.com",
                 Adres = "Ostim Teknik Ofis",
                 Il = "Ankara",
                 Ilce = "Yenimahalle",
@@ -57,7 +57,7 @@ public static class DatabaseInitializer
                 Ad = "Selin",
                 Soyad = "Aydın",
                 Telefon = "0542 630 55 66",
-                Eposta = "selin.aydin@aquaservis.com",
+                Eposta = "selin.aydin@crystalpure.com",
                 Adres = "Keçiören Saha Birimi",
                 Il = "Ankara",
                 Ilce = "Keçiören",
@@ -74,7 +74,7 @@ public static class DatabaseInitializer
         {
             new()
             {
-                Marka = "AquaPure",
+                Marka = "CrystalPure",
                 ModelAdi = "Pro 5000 RO",
                 Kategori = CihazKategorisi.TezgahAltiRO,
                 AsamaSayisi = 5,
@@ -85,7 +85,7 @@ public static class DatabaseInitializer
             },
             new()
             {
-                Marka = "AquaPure",
+                Marka = "CrystalPure",
                 ModelAdi = "Alkali Mineral 7S",
                 Kategori = CihazKategorisi.AlkaliMineral,
                 AsamaSayisi = 7,
@@ -144,12 +144,12 @@ public static class DatabaseInitializer
         // 3. Filtre ve Yedek Parça Envanteri
         var parcalar = new List<FiltreParca>
         {
-            new() { ParcaKodu = "FLT-SED-05", ParcaAdi = "5 Mikron Sediment Ön Filtre", Kategori = "Ön Filtre", StokAdedi = 42, KritikStokEsigi = 10, BirimFiyat = 180m, OmurAy = 6, Tedarikci = "AquaSupply" },
-            new() { ParcaKodu = "FLT-GAC-01", ParcaAdi = "GAC Granül Aktif Karbon Filtre", Kategori = "Ön Filtre", StokAdedi = 36, KritikStokEsigi = 10, BirimFiyat = 220m, OmurAy = 6, Tedarikci = "AquaSupply" },
-            new() { ParcaKodu = "FLT-CTO-01", ParcaAdi = "CTO Blok Karbon Filtre", Kategori = "Ön Filtre", StokAdedi = 30, KritikStokEsigi = 10, BirimFiyat = 240m, OmurAy = 6, Tedarikci = "AquaSupply" },
+            new() { ParcaKodu = "FLT-SED-05", ParcaAdi = "5 Mikron Sediment Ön Filtre", Kategori = "Ön Filtre", StokAdedi = 42, KritikStokEsigi = 10, BirimFiyat = 180m, OmurAy = 6, Tedarikci = "CrystalSupply" },
+            new() { ParcaKodu = "FLT-GAC-01", ParcaAdi = "GAC Granül Aktif Karbon Filtre", Kategori = "Ön Filtre", StokAdedi = 36, KritikStokEsigi = 10, BirimFiyat = 220m, OmurAy = 6, Tedarikci = "CrystalSupply" },
+            new() { ParcaKodu = "FLT-CTO-01", ParcaAdi = "CTO Blok Karbon Filtre", Kategori = "Ön Filtre", StokAdedi = 30, KritikStokEsigi = 10, BirimFiyat = 240m, OmurAy = 6, Tedarikci = "CrystalSupply" },
             new() { ParcaKodu = "FLT-MEM-75", ParcaAdi = "75 GPD Vontron RO Membran", Kategori = "Membran", StokAdedi = 4, KritikStokEsigi = 6, BirimFiyat = 780m, OmurAy = 24, Tedarikci = "MembranPro" },
             new() { ParcaKodu = "FLT-MEM-500", ParcaAdi = "500 GPD Endüstriyel RO Membran", Kategori = "Membran", StokAdedi = 2, KritikStokEsigi = 4, BirimFiyat = 2650m, OmurAy = 18, Tedarikci = "MembranPro" },
-            new() { ParcaKodu = "FLT-PST-01", ParcaAdi = "Hindistan Cevizi Bazlı Post Karbon", Kategori = "Son Filtre", StokAdedi = 25, KritikStokEsigi = 8, BirimFiyat = 260m, OmurAy = 12, Tedarikci = "AquaSupply" },
+            new() { ParcaKodu = "FLT-PST-01", ParcaAdi = "Hindistan Cevizi Bazlı Post Karbon", Kategori = "Son Filtre", StokAdedi = 25, KritikStokEsigi = 8, BirimFiyat = 260m, OmurAy = 12, Tedarikci = "CrystalSupply" },
             new() { ParcaKodu = "FLT-ALK-01", ParcaAdi = "Alkali + 5 Mineral Zenginleştirici", Kategori = "Mineral Filtre", StokAdedi = 18, KritikStokEsigi = 6, BirimFiyat = 390m, OmurAy = 12, Tedarikci = "BioMineral" },
             new() { ParcaKodu = "YDK-PMP-24", ParcaAdi = "24V Sessiz Basınç Pompası", Kategori = "Yedek Parça", StokAdedi = 3, KritikStokEsigi = 5, BirimFiyat = 1450m, OmurAy = 48, Tedarikci = "HydroParts" },
             new() { ParcaKodu = "YDK-TNK-12", ParcaAdi = "12 Litre NSF Metal Basınç Tankı", Kategori = "Yedek Parça", StokAdedi = 9, KritikStokEsigi = 4, BirimFiyat = 1650m, OmurAy = 60, Tedarikci = "HydroParts" },

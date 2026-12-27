@@ -1,22 +1,22 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Data.Context;
+namespace CrystalPure.Data.Context;
 
 /// <summary>
 /// SQLite dosya yolu veya özel DbContextOptions ile veritabanı bağlamı üreten yardımcı fabrika.
 /// </summary>
-public static class AquaServisDbContextFactory
+public static class CrystalPureDbContextFactory
 {
-    public static string VarsayilanVeritabaniYoluGetir(string dosyaAdi = "aquaservis.db")
+    public static string VarsayilanVeritabaniYoluGetir(string dosyaAdi = "crystalpure.db")
     {
         var uygulamaVeriKlasoru = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "AquaServis");
+            "CrystalPure");
         Directory.CreateDirectory(uygulamaVeriKlasoru);
         return Path.Combine(uygulamaVeriKlasoru, dosyaAdi);
     }
 
-    public static AquaServisDbContext SqliteIleOlustur(string? dbDosyaYolu = null)
+    public static CrystalPureDbContext SqliteIleOlustur(string? dbDosyaYolu = null)
     {
         var yol = string.IsNullOrWhiteSpace(dbDosyaYolu)
             ? VarsayilanVeritabaniYoluGetir()
@@ -26,10 +26,10 @@ public static class AquaServisDbContextFactory
         if (!string.IsNullOrWhiteSpace(klasor))
             Directory.CreateDirectory(klasor);
 
-        var options = new DbContextOptionsBuilder<AquaServisDbContext>()
+        var options = new DbContextOptionsBuilder<CrystalPureDbContext>()
             .UseSqlite($"Data Source={yol}")
             .Options;
 
-        return new AquaServisDbContext(options);
+        return new CrystalPureDbContext(options);
     }
 }

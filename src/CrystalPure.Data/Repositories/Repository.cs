@@ -1,20 +1,20 @@
 using System.Linq.Expressions;
-using AquaServis.Core.Entities;
-using AquaServis.Core.Interfaces;
-using AquaServis.Data.Context;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Interfaces;
+using CrystalPure.Data.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Data.Repositories;
+namespace CrystalPure.Data.Repositories;
 
 /// <summary>
 /// Tüm varlık türleri için ortak CRUD ve LINQ sorgulama işlemlerini sağlayan Generic Repository.
 /// </summary>
 public class Repository<T> : IRepository<T> where T : BaseEntity
 {
-    protected readonly AquaServisDbContext Context;
+    protected readonly CrystalPureDbContext Context;
     protected readonly DbSet<T> DbSet;
 
-    public Repository(AquaServisDbContext context)
+    public Repository(CrystalPureDbContext context)
     {
         Context = context ?? throw new ArgumentNullException(nameof(context));
         DbSet = context.Set<T>();

@@ -1,16 +1,16 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Data.Context;
+namespace CrystalPure.Data.Context;
 
 /// <summary>
 /// Entity Framework Core SQLite veritabanı bağlamı.
 /// 8 ilişkili tablo, TPH (Table-Per-Hierarchy) müşteri kalıtımı ve Fluent API kısıtlarını yapılandırır.
 /// </summary>
-public class AquaServisDbContext : DbContext
+public class CrystalPureDbContext : DbContext
 {
-    public AquaServisDbContext(DbContextOptions<AquaServisDbContext> options)
+    public CrystalPureDbContext(DbContextOptions<CrystalPureDbContext> options)
         : base(options)
     {
     }
