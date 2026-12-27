@@ -1,13 +1,13 @@
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 
-namespace AquaServis.Business.AI;
+namespace CrystalPure.Business.AI;
 
 /// <summary>
 /// ML.NET eğitim ve çıkarım girdi vektörü.

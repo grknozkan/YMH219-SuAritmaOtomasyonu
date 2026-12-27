@@ -1,10 +1,10 @@
 using System.Globalization;
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Business.Services;
+namespace CrystalPure.Business.Services;
 
 /// <summary>
 /// Yönetici özet ekranı (Dashboard) KPI metriklerini ve grafik serilerini hesaplar.

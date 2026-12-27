@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>AquaServis.Business</RootNamespace>
+    <RootNamespace>CrystalPure.Business</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AquaServis.Core\AquaServis.Core.csproj" />
-    <ProjectReference Include="..\AquaServis.Data\AquaServis.Data.csproj" />
+    <ProjectReference Include="..\CrystalPure.Core\CrystalPure.Core.csproj" />
+    <ProjectReference Include="..\CrystalPure.Data\CrystalPure.Data.csproj" />
   </ItemGroup>
 
 </Project>

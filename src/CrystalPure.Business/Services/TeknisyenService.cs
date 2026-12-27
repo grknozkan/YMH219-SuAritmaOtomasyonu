@@ -1,9 +1,9 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Business.Services;
+namespace CrystalPure.Business.Services;
 
 /// <summary>
 /// Saha teknisyenlerinin yönetimi ve görev performans takibi servisi.

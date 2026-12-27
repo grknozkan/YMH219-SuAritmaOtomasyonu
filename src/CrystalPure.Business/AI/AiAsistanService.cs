@@ -2,12 +2,12 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Business.AI;
+namespace CrystalPure.Business.AI;
 
 /// <summary>
 /// Google Gemini REST API (HttpClient) üzerinden yanıt üreten polimorfik AI sağlayıcısı.
@@ -197,7 +197,7 @@ public class CevrimdisiAkilliSaglayici : IAiSaglayici
         _bakimTahminService = bakimTahminService;
     }
 
-    public string SaglayiciAdi => "AquaAI Yerel Akıllı Motor (Çevrimdışı + ML.NET)";
+    public string SaglayiciAdi => "CrystalAI Yerel Akıllı Motor (Çevrimdışı + ML.NET)";
 
     public bool YapilandirilmisMi(AiAyarlari ayarlar) => true;
 
@@ -228,7 +228,7 @@ public class CevrimdisiAkilliSaglayici : IAiSaglayici
                     ? $"{Math.Abs(c.BakimaKalanGun())} gün gecikmiş"
                     : $"{c.BakimaKalanGun()} gün içinde yaklaşan";
                 sb.AppendLine($"• **{c.Musteri?.GorunenAdGetir()}** ({c.Musteri?.Telefon}):");
-                sb.AppendLine($"  \"Sayın {c.Musteri?.Ad} {c.Musteri?.Soyad}, {c.CihazModeli?.TamModelAdi} (Seri: {c.SeriNo}) cihazınızın {durumMetni} periyodik filtre bakımı için randevu oluşturmak ister misiniz? Sağlıklı su tüketimi için AquaServis her zaman yanınızda.\"");
+                sb.AppendLine($"  \"Sayın {c.Musteri?.Ad} {c.Musteri?.Soyad}, {c.CihazModeli?.TamModelAdi} (Seri: {c.SeriNo}) cihazınızın {durumMetni} periyodik filtre bakımı için randevu oluşturmak ister misiniz? Sağlıklı su tüketimi için CrystalPure her zaman yanınızda.\"");
                 sb.AppendLine();
             }
         }
@@ -304,7 +304,7 @@ public class CevrimdisiAkilliSaglayici : IAiSaglayici
         else
         {
             var ozet = _dashboardService.OzetBilgileriGetir();
-            sb.AppendLine("💧 **AquaAI Servis Asistanı Hazır!**");
+            sb.AppendLine("💧 **CrystalAI Servis Asistanı Hazır!**");
             sb.AppendLine($"Sistemde şu an **{ozet.ToplamMusteriSayisi} müşteri**, **{ozet.AktifCihazSayisi} aktif cihaz**, **{ozet.BakimiGecikenCihazSayisi} bakımı gecikmiş cihaz** ve **{ozet.KritikStokParcaSayisi} kritik stoklu parça** izlenmektedir.");
             sb.AppendLine();
             sb.AppendLine("Bana şu tür sorular sorabilirsiniz:");
@@ -390,7 +390,7 @@ public class AiAsistanService
         var riskler = _bakimTahminService.TumCihazlariAnalizEt().Take(5).ToList();
 
         var sb = new StringBuilder();
-        sb.AppendLine("Sen AquaServis Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu'nun uzman Türkçe yapay zeka asistanısın.");
+        sb.AppendLine("Sen CrystalPure Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu'nun uzman Türkçe yapay zeka asistanısın.");
         sb.AppendLine("Kullanıcıya kısa, net, eyleme geçirilebilir ve veritabanı verilerine dayalı yanıtlar ver.");
         sb.AppendLine($"Güncel KPI: Toplam Müşteri={ozet.ToplamMusteriSayisi}, Aktif Cihaz={ozet.AktifCihazSayisi}, Bakımı Geciken={ozet.BakimiGecikenCihazSayisi}, Açık Servis={ozet.AcikServisSayisi}, Bu Ay Gelir={ozet.BuAyToplamGelir:N2} TL, Bekleyen Alacak={ozet.BekleyenAlacak:N2} TL, Ortalama Çıkış TDS={ozet.OrtalamaCikisTds} ppm.");
         sb.AppendLine("Kritik Stoklar: " + (kritikler.Count == 0 ? "Yok" : string.Join(", ", kritikler.Select(k => $"{k.ParcaAdi} ({k.StokAdedi} adet)"))));

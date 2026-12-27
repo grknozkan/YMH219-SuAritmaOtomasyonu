@@ -1,10 +1,10 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Business.Services;
+namespace CrystalPure.Business.Services;
 
 /// <summary>
 /// Bireysel ve kurumsal müşterilerin CRUD, arama ve iş kuralı yönetimini üstlenir.

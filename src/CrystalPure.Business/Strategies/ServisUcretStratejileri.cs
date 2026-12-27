@@ -1,9 +1,9 @@
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Interfaces;
 
-namespace AquaServis.Business.Strategies;
+namespace CrystalPure.Business.Strategies;
 
 /// <summary>
 /// Garanti süresi devam eden cihazların arıza onarımlarında işçiliği ücretsiz yapan strateji.

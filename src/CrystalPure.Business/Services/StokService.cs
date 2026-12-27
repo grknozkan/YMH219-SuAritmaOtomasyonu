@@ -1,8 +1,8 @@
-using AquaServis.Core.Entities;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 
-namespace AquaServis.Business.Services;
+namespace CrystalPure.Business.Services;
 
 /// <summary>
 /// Filtre ve yedek parça envanteri, stok hareketleri ve kritik stok uyarı servisi.

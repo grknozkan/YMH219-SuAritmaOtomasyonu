@@ -1,12 +1,12 @@
-using AquaServis.Business.Strategies;
-using AquaServis.Core.DTOs;
-using AquaServis.Core.Entities;
-using AquaServis.Core.Enums;
-using AquaServis.Core.Exceptions;
-using AquaServis.Core.Interfaces;
+using CrystalPure.Business.Strategies;
+using CrystalPure.Core.DTOs;
+using CrystalPure.Core.Entities;
+using CrystalPure.Core.Enums;
+using CrystalPure.Core.Exceptions;
+using CrystalPure.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace AquaServis.Business.Services;
+namespace CrystalPure.Business.Services;
 
 /// <summary>
 /// Servis iş emirleri, stok düşümü, polimorfik ücretlendirme, cihaz bakım güncelleme ve tahsilat servisi.
