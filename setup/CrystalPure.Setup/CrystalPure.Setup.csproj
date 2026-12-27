@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CrystalPureSetup</AssemblyName>
+    <RootNamespace>CrystalPure.Setup</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('..\..\dist\CrystalPure_Payload.zip')">
+    <EmbeddedResource Include="..\..\dist\CrystalPure_Payload.zip" LogicalName="CrystalPure_Payload.zip" />
+  </ItemGroup>
+
+</Project>
