@@ -10,7 +10,7 @@ namespace CrystalPure.UI;
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
 
@@ -33,6 +33,12 @@ internal static class Program
             session = new AppSession();
             using (session)
             {
+                if (args.Length >= 3 && args[0].Equals("--export-showcase", StringComparison.OrdinalIgnoreCase))
+                {
+                    ShowcaseExporter.TumCiktilariUret(session, args[1], args[2]);
+                    return;
+                }
+
                 Application.Run(new MainRibbonForm(session));
             }
         }

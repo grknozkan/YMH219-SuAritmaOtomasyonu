@@ -34,7 +34,9 @@ secrets.json
 
 # Rapor / Dışa aktarma çıktıları
 exports/
+dist/
 *.pdf
+!docs/outputs/*.pdf
 *.xlsx
 
 # İşletim sistemi & IDE

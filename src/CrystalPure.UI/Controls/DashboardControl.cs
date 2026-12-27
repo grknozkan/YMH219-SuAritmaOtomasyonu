@@ -44,9 +44,9 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
             ColumnCount = 1,
             RowCount = 3
         };
-        anaLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 118));
-        anaLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 56));
-        anaLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 44));
+        anaLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 102));
+        anaLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 62));
+        anaLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 38));
 
         // 1. Üst KPI Kartları Şeridi
         var kpiPanel = new TableLayoutPanel
@@ -102,7 +102,7 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
         // 3. Alt Bölüm: Bakımı Geciken & Yaklaşan Cihazlar
         var altGrup = new GroupControl
         {
-            Text = "Acil Müdahale ve Bakım Gerektiren Cihazlar (Geciken & 30 Gün İçinde Yaklaşan)",
+            Text = "Acil Müdahale ve Bakım Gerektiren Cihazlar (Geciken && 30 Gün İçinde Yaklaşan)",
             Dock = DockStyle.Fill
         };
         altGrup.AppearanceCaption.Font = new Font("Segoe UI Semibold", 10f);
@@ -182,8 +182,10 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
             if (gelirSerisi.View is SideBySideBarSeriesView barView)
             {
                 barView.Color = Color.FromArgb(14, 116, 144);
+                barView.BarWidth = 0.62;
                 barView.Border.Visibility = DefaultBoolean.False;
             }
+            gelirSerisi.ArgumentScaleType = ScaleType.Qualitative;
             gelirSerisi.LabelsVisibility = DefaultBoolean.True;
             gelirSerisi.Label.TextPattern = "{V:N0} ₺";
             _chartGelir.Series.Add(gelirSerisi);
@@ -194,7 +196,8 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
             foreach (var kv in ozet.CihazKategoriDagilimi)
                 kategoriSerisi.Points.Add(new SeriesPoint(kv.Key, kv.Value));
 
-            kategoriSerisi.Label.TextPattern = "{A}: {V} ({VP:P0})";
+            kategoriSerisi.Label.TextPattern = "{VP:P0}";
+            kategoriSerisi.LegendTextPattern = "{A} ({V})";
             _chartKategori.Series.Add(kategoriSerisi);
 
             // Acil Bakım Grid

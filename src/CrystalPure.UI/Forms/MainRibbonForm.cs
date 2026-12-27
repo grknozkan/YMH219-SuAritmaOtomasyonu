@@ -239,6 +239,8 @@ public class MainRibbonForm : RibbonForm
         _barDbDurum.Caption = $"SQLite: {Path.GetFileName(_session.VeritabaniYolu)}";
     }
 
+    public void ModulAcGenel(string anahtar) => ModulAc(anahtar);
+
     private void ModulAc(string anahtar)
     {
         try
