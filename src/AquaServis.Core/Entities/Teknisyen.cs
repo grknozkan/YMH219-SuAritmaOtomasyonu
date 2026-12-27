@@ -36,6 +36,8 @@ public class Teknisyen : Kisi
 
     public DateTime IseGirisTarihi { get; set; } = DateTime.Today;
 
+    public ICollection<ServisKaydi> ServisKayitlari { get; set; } = new List<ServisKaydi>();
+
     public override string RolGetir() => "Servis Teknisyeni";
 
     public override List<string> DogrulamaHatalariniGetir()

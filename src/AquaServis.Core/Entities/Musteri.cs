@@ -32,6 +32,8 @@ public abstract class Musteri : Kisi
 
     public string Notlar { get; set; } = string.Empty;
 
+    public ICollection<MusteriCihazi> Cihazlar { get; set; } = new List<MusteriCihazi>();
+
     /// <summary>
     /// Çok biçimli indirim oranı hesaplaması (0.00 - 0.50 arası).
     /// </summary>
