@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="assets/firat_logo.png" alt="Fırat Üniversitesi Amblemi" width="160"/>
+
+<br>
+
 **FIRAT ÜNİVERSİTESİ**  
 **TEKNOLOJİ FAKÜLTESİ**  
 Yazılım Mühendisliği Bölümü
