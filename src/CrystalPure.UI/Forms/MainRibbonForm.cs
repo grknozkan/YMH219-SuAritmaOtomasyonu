@@ -57,28 +57,28 @@ public class MainRibbonForm : RibbonForm
         // 1. Operasyon Sekmesi
         var pageOperasyon = new RibbonPage("Operasyon");
         var grpModuller = new RibbonPageGroup("Modüller");
-        grpModuller.ItemLinks.Add(RibbonButon("Yönetici Özeti", () => ModulAc("dashboard")));
-        grpModuller.ItemLinks.Add(RibbonButon("Müşteriler", () => ModulAc("musteriler")));
-        grpModuller.ItemLinks.Add(RibbonButon("Cihaz & Bakım", () => ModulAc("cihazlar")));
-        grpModuller.ItemLinks.Add(RibbonButon("Servis İş Emirleri", () => ModulAc("servisler")));
+        grpModuller.ItemLinks.Add(RibbonButon("Yönetici Özeti", "dashboard", () => ModulAc("dashboard")));
+        grpModuller.ItemLinks.Add(RibbonButon("Müşteriler", "musteriler", () => ModulAc("musteriler")));
+        grpModuller.ItemLinks.Add(RibbonButon("Cihaz & Bakım", "cihazlar", () => ModulAc("cihazlar")));
+        grpModuller.ItemLinks.Add(RibbonButon("Servis İş Emirleri", "servisler", () => ModulAc("servisler")));
 
         var grpHizli = new RibbonPageGroup("Hızlı İşlemler");
-        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Müşteri", () =>
+        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Müşteri", "yeni_musteri", () =>
         {
             using var frm = new MusteriEditForm(_session);
             if (frm.ShowDialog(this) == DialogResult.OK) AktifModuluYenile();
         }));
-        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Kurulum", () =>
+        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Kurulum", "yeni_kurulum", () =>
         {
             using var frm = new CihazKurulumForm(_session);
             if (frm.ShowDialog(this) == DialogResult.OK) AktifModuluYenile();
         }));
-        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Servis", () =>
+        grpHizli.ItemLinks.Add(RibbonButon("+ Yeni Servis", "yeni_servis", () =>
         {
             using var frm = new ServisOlusturForm(_session);
             if (frm.ShowDialog(this) == DialogResult.OK) AktifModuluYenile();
         }));
-        grpHizli.ItemLinks.Add(RibbonButon("Yenile (F5)", AktifModuluYenile));
+        grpHizli.ItemLinks.Add(RibbonButon("Yenile (F5)", "yenile", AktifModuluYenile));
 
         pageOperasyon.Groups.Add(grpModuller);
         pageOperasyon.Groups.Add(grpHizli);
@@ -86,9 +86,9 @@ public class MainRibbonForm : RibbonForm
         // 2. Kaynak & Envanter Sekmesi
         var pageKaynak = new RibbonPage("Envanter & Ekip");
         var grpKaynak = new RibbonPageGroup("Yönetim");
-        grpKaynak.ItemLinks.Add(RibbonButon("Filtre & Parça Stoku", () => ModulAc("stok")));
-        grpKaynak.ItemLinks.Add(RibbonButon("Teknisyenler", () => ModulAc("teknisyenler")));
-        grpKaynak.ItemLinks.Add(RibbonButon("+ Yeni Parça Kartı", () =>
+        grpKaynak.ItemLinks.Add(RibbonButon("Filtre & Parça Stoku", "stok", () => ModulAc("stok")));
+        grpKaynak.ItemLinks.Add(RibbonButon("Teknisyenler", "teknisyenler", () => ModulAc("teknisyenler")));
+        grpKaynak.ItemLinks.Add(RibbonButon("+ Yeni Parça Kartı", "yeni_parca", () =>
         {
             using var frm = new FiltreParcaEditForm(_session);
             if (frm.ShowDialog(this) == DialogResult.OK) AktifModuluYenile();
@@ -98,9 +98,9 @@ public class MainRibbonForm : RibbonForm
         // 3. Yapay Zeka Sekmesi
         var pageAi = new RibbonPage("Yapay Zeka (AI)");
         var grpAi = new RibbonPageGroup("ML.NET & Akıllı Asistan");
-        grpAi.ItemLinks.Add(RibbonButon("ML.NET Bakım Riski", () => ModulAc("ml_risk")));
-        grpAi.ItemLinks.Add(RibbonButon("CrystalAI Sohbet Asistanı", () => ModulAc("ai_asistan")));
-        grpAi.ItemLinks.Add(RibbonButon("AI Sağlayıcı Ayarları", () =>
+        grpAi.ItemLinks.Add(RibbonButon("ML.NET Bakım Riski", "ml_risk", () => ModulAc("ml_risk")));
+        grpAi.ItemLinks.Add(RibbonButon("CrystalAI Sohbet Asistanı", "ai_asistan", () => ModulAc("ai_asistan")));
+        grpAi.ItemLinks.Add(RibbonButon("AI Sağlayıcı Ayarları", "ai_ayarlar", () =>
         {
             using var frm = new AiAyarlariForm(_session);
             if (frm.ShowDialog(this) == DialogResult.OK)
@@ -114,14 +114,14 @@ public class MainRibbonForm : RibbonForm
         // 4. Görünüm & Hakkında Sekmesi
         var pageGorunum = new RibbonPage("Görünüm & Sistem");
         var grpTemalar = new RibbonPageGroup("DevExpress Temaları");
-        grpTemalar.ItemLinks.Add(RibbonButon("WXI (Modern)", () => TemaDegistir("WXI")));
-        grpTemalar.ItemLinks.Add(RibbonButon("WXI Compact", () => TemaDegistir("WXI Compact")));
-        grpTemalar.ItemLinks.Add(RibbonButon("Office 2019 Colorful", () => TemaDegistir("Office 2019 Colorful")));
-        grpTemalar.ItemLinks.Add(RibbonButon("The Bezier", () => TemaDegistir("The Bezier")));
-        grpTemalar.ItemLinks.Add(RibbonButon("Office 2019 Dark", () => TemaDegistir("Office 2019 Black")));
+        grpTemalar.ItemLinks.Add(RibbonButon("WXI (Modern)", "tema_acik", () => TemaDegistir("WXI")));
+        grpTemalar.ItemLinks.Add(RibbonButon("WXI Compact", "tema_acik", () => TemaDegistir("WXI Compact")));
+        grpTemalar.ItemLinks.Add(RibbonButon("Office 2019 Colorful", "tema_renkli", () => TemaDegistir("Office 2019 Colorful")));
+        grpTemalar.ItemLinks.Add(RibbonButon("The Bezier", "tema_renkli", () => TemaDegistir("The Bezier")));
+        grpTemalar.ItemLinks.Add(RibbonButon("Office 2019 Dark", "tema_koyu", () => TemaDegistir("Office 2019 Black")));
 
         var grpSistem = new RibbonPageGroup("Bilgi");
-        grpSistem.ItemLinks.Add(RibbonButon("Hakkında", () =>
+        grpSistem.ItemLinks.Add(RibbonButon("Hakkında", "hakkinda", () =>
         {
             UiHelper.BilgiGoster(
                 "CrystalPure — Su Arıtma Sistemleri Müşteri ve Servis Otomasyonu\n\n" +
@@ -142,12 +142,18 @@ public class MainRibbonForm : RibbonForm
         Controls.Add(_ribbon);
     }
 
-    private BarButtonItem RibbonButon(string baslik, Action tiklama)
+    private BarButtonItem RibbonButon(string baslik, string ikonAnahtari, Action tiklama)
     {
         var item = new BarButtonItem(_ribbon.Manager, baslik)
         {
-            RibbonStyle = RibbonItemStyles.All
+            RibbonStyle = RibbonItemStyles.Large | RibbonItemStyles.SmallWithText
         };
+        var svg = IconHelper.Get(ikonAnahtari);
+        if (svg is not null)
+        {
+            item.ImageOptions.SvgImage = svg;
+            item.ImageOptions.SvgImageSize = new Size(32, 32);
+        }
         item.ItemClick += (_, _) => tiklama();
         _ribbon.Items.Add(item);
         return item;
@@ -239,11 +245,18 @@ public class MainRibbonForm : RibbonForm
 
     private static AccordionControlElement MenuElemani(string metin, string anahtar)
     {
-        return new AccordionControlElement(ElementStyle.Item)
+        var el = new AccordionControlElement(ElementStyle.Item)
         {
             Text = metin,
             Tag = anahtar
         };
+        var svg = IconHelper.Get(anahtar);
+        if (svg is not null)
+        {
+            el.ImageOptions.SvgImage = svg;
+            el.ImageOptions.SvgImageSize = new Size(18, 18);
+        }
+        return el;
     }
 
     private void StatusBarOlustur()
