@@ -1,3 +1,4 @@
+using CrystalPure.UI.Forms;
 using CrystalPure.UI.Infrastructure;
 using DevExpress.Utils;
 using DevExpress.XtraCharts;
@@ -13,6 +14,8 @@ namespace CrystalPure.UI.Controls;
 public class DashboardControl : XtraUserControl, IModulGorunumu
 {
     private readonly AppSession _session;
+    private readonly Action<string, string?>? _yonlendir;
+    private readonly ToolTip _toolTip = new();
     private readonly LabelControl _lblMusteriDeger = new();
     private readonly LabelControl _lblGecikenDeger = new();
     private readonly LabelControl _lblAcikServisDeger = new();
@@ -27,9 +30,10 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
 
     public string ModulBasligi => "Yönetici Özeti (Dashboard)";
 
-    public DashboardControl(AppSession session)
+    public DashboardControl(AppSession session, Action<string, string?>? yonlendir = null)
     {
         _session = session;
+        _yonlendir = yonlendir;
         Dock = DockStyle.Fill;
         Padding = new Padding(14);
         ArayuzOlustur();
@@ -59,12 +63,18 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
         for (int i = 0; i < 6; i++)
             kpiPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.66f));
 
-        kpiPanel.Controls.Add(KpiKartOlustur("TOPLAM MÜŞTERİ", _lblMusteriDeger, Color.FromArgb(14, 116, 144)), 0, 0);
-        kpiPanel.Controls.Add(KpiKartOlustur("GECİKEN BAKIM", _lblGecikenDeger, Color.FromArgb(220, 38, 38)), 1, 0);
-        kpiPanel.Controls.Add(KpiKartOlustur("AÇIK SERVİS", _lblAcikServisDeger, Color.FromArgb(217, 119, 6)), 2, 0);
-        kpiPanel.Controls.Add(KpiKartOlustur("BU AY GELİR", _lblAylikGelirDeger, Color.FromArgb(22, 163, 74)), 3, 0);
-        kpiPanel.Controls.Add(KpiKartOlustur("KRİTİK STOK", _lblKritikStokDeger, Color.FromArgb(147, 51, 234)), 4, 0);
-        kpiPanel.Controls.Add(KpiKartOlustur("ORT. ÇIKIŞ TDS", _lblOrtalamaTdsDeger, Color.FromArgb(37, 99, 235)), 5, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("TOPLAM MÜŞTERİ", _lblMusteriDeger, Color.FromArgb(14, 116, 144),
+            "musteriler", null, "Müşteri Yönetimi ekranına git"), 0, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("GECİKEN BAKIM", _lblGecikenDeger, Color.FromArgb(220, 38, 38),
+            "cihazlar", "geciken", "Bakımı geciken cihazları görüntüle"), 1, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("AÇIK SERVİS", _lblAcikServisDeger, Color.FromArgb(217, 119, 6),
+            "servisler", "acik", "Açık servis iş emirlerini görüntüle"), 2, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("BU AY GELİR", _lblAylikGelirDeger, Color.FromArgb(22, 163, 74),
+            "servisler", "tamamlandi", "Tamamlanan servisler ve tahsilatları görüntüle"), 3, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("KRİTİK STOK", _lblKritikStokDeger, Color.FromArgb(147, 51, 234),
+            "stok", "kritik", "Kritik stok seviyesindeki parçaları görüntüle"), 4, 0);
+        kpiPanel.Controls.Add(KpiKartOlustur("ORT. ÇIKIŞ TDS", _lblOrtalamaTdsDeger, Color.FromArgb(37, 99, 235),
+            "ml_risk", null, "ML.NET TDS & Bakım Riski analizine git"), 5, 0);
 
         // 2. Orta Grafik Bölümü (DevExpress ChartControl)
         var grafikPanel = new TableLayoutPanel
@@ -113,6 +123,16 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
         UiHelper.GridViewStandartAyarla(_viewAcilBakim, grupPaneliGoster: false);
         _viewAcilBakim.OptionsFind.AlwaysVisible = false;
         _viewAcilBakim.RowStyle += ViewAcilBakim_RowStyle;
+        _viewAcilBakim.DoubleClick += (_, _) =>
+        {
+            if (_viewAcilBakim.FocusedRowHandle < 0) return;
+            if (_viewAcilBakim.GetRowCellValue(_viewAcilBakim.FocusedRowHandle, "Id") is int cihazId)
+            {
+                using var frm = new ServisOlusturForm(_session, cihazId);
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    VerileriYenile();
+            }
+        };
 
         altGrup.Controls.Add(_gridAcilBakim);
 
@@ -123,40 +143,85 @@ public class DashboardControl : XtraUserControl, IModulGorunumu
         Controls.Add(anaLayout);
     }
 
-    private static PanelControl KpiKartOlustur(string baslik, LabelControl degerLabel, Color vurgu)
+    private PanelControl KpiKartOlustur(string baslik, LabelControl degerLabel, Color vurgu, string hedefModul, string? altFiltre, string ipucu)
     {
+        var normalArkaPlan = Color.White;
+        var hoverArkaPlan = Color.FromArgb(241, 248, 255);
+
         var kart = new PanelControl
         {
             Dock = DockStyle.Fill,
             Margin = new Padding(4),
+            Cursor = Cursors.Hand,
             BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
         };
+        kart.Appearance.BackColor = normalArkaPlan;
+        kart.Appearance.Options.UseBackColor = true;
 
         var ustSerit = new Panel
         {
             Dock = DockStyle.Top,
             Height = 6,
-            BackColor = vurgu
+            BackColor = vurgu,
+            Cursor = Cursors.Hand
         };
 
         var lblBaslik = new LabelControl
         {
             Text = baslik,
-            Location = new Point(14, 18),
-            AutoSizeMode = LabelAutoSizeMode.Default
+            Location = new Point(14, 16),
+            AutoSizeMode = LabelAutoSizeMode.Default,
+            Cursor = Cursors.Hand
         };
         lblBaslik.Appearance.Font = new Font("Segoe UI Semibold", 8.5f);
         lblBaslik.Appearance.ForeColor = Color.FromArgb(100, 116, 139);
 
+        var lblOk = new LabelControl
+        {
+            Text = "↗",
+            Anchor = AnchorStyles.Top | AnchorStyles.Right,
+            Location = new Point(kart.Width - 24, 14),
+            AutoSizeMode = LabelAutoSizeMode.Default,
+            Cursor = Cursors.Hand
+        };
+        lblOk.Appearance.Font = new Font("Segoe UI Semibold", 9.5f);
+        lblOk.Appearance.ForeColor = Color.FromArgb(148, 163, 184);
+
         degerLabel.Text = "-";
-        degerLabel.Location = new Point(14, 44);
+        degerLabel.Location = new Point(14, 42);
         degerLabel.AutoSizeMode = LabelAutoSizeMode.Default;
+        degerLabel.Cursor = Cursors.Hand;
         degerLabel.Appearance.Font = new Font("Segoe UI Bold", 19f);
         degerLabel.Appearance.ForeColor = vurgu;
 
+        kart.Controls.Add(lblOk);
         kart.Controls.Add(degerLabel);
         kart.Controls.Add(lblBaslik);
         kart.Controls.Add(ustSerit);
+
+        void Tikla(object? s, EventArgs e) => _yonlendir?.Invoke(hedefModul, altFiltre);
+        void Giris(object? s, EventArgs e)
+        {
+            kart.Appearance.BackColor = hoverArkaPlan;
+            lblOk.Appearance.ForeColor = vurgu;
+        }
+        void Cikis(object? s, EventArgs e)
+        {
+            if (!kart.ClientRectangle.Contains(kart.PointToClient(Cursor.Position)))
+            {
+                kart.Appearance.BackColor = normalArkaPlan;
+                lblOk.Appearance.ForeColor = Color.FromArgb(148, 163, 184);
+            }
+        }
+
+        foreach (Control c in new Control[] { kart, ustSerit, lblBaslik, lblOk, degerLabel })
+        {
+            c.Click += Tikla;
+            c.MouseEnter += Giris;
+            c.MouseLeave += Cikis;
+            _toolTip.SetToolTip(c, ipucu);
+        }
+
         return kart;
     }
 
