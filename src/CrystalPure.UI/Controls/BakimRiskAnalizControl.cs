@@ -95,6 +95,7 @@ public class BakimRiskAnalizControl : XtraUserControl, IModulGorunumu
                 KalanGuvenliGun = t.TahminiKalanGuvenliGun,
                 t.SeriNo,
                 t.MusteriAdi,
+                Telefon = t.MusteriTelefon,
                 t.CihazModeli,
                 GecenGun = t.SonBakimdanGecenGun,
                 Tds = $"{t.GirisTdsPpm}→{t.CikisTdsPpm} ppm",

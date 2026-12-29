@@ -103,6 +103,7 @@ public class CihazYonetimControl : XtraUserControl, IModulGorunumu
                 c.Id,
                 c.SeriNo,
                 Musteri = c.Musteri?.GorunenAdGetir() ?? "-",
+                MusteriTelefon = c.Musteri?.Telefon ?? "-",
                 Model = c.CihazModeli?.TamModelAdi ?? "-",
                 Kurulum = c.KurulumTarihi.ToString("dd.MM.yyyy"),
                 SonBakim = c.SonBakimTarihi?.ToString("dd.MM.yyyy") ?? "Yapılmadı",

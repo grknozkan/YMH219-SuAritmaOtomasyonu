@@ -296,7 +296,7 @@ public class CevrimdisiAkilliSaglayici : IAiSaglayici
             {
                 foreach (var t in aciller)
                 {
-                    sb.AppendLine($"• **[{t.RiskSeviyesi.ToString().ToUpperInvariant()} — %{t.RiskGuvenSkoru:N0}]** {t.MusteriAdi} | {t.SeriNo} ({t.CihazModeli})");
+                    sb.AppendLine($"• **[{t.RiskSeviyesi.ToString().ToUpperInvariant()} — %{t.RiskGuvenSkoru:N0}]** {t.MusteriAdi} ({t.MusteriTelefon}) | {t.SeriNo} ({t.CihazModeli})");
                     sb.AppendLine($"  Çıkış TDS: {t.CikisTdsPpm} ppm | Geçen Gün: {t.SonBakimdanGecenGun} | {t.OneriMetni}");
                 }
             }

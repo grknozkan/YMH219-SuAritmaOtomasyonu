@@ -154,7 +154,7 @@ public class ServisOlusturForm : XtraForm
             .Select(c => new
             {
                 c.Id,
-                Ad = $"{c.SeriNo} | {c.Musteri?.GorunenAdGetir()} — {c.CihazModeli?.TamModelAdi}"
+                Ad = $"{c.SeriNo} | {c.Musteri?.GorunenAdGetir()} ({c.Musteri?.Telefon}) — {c.CihazModeli?.TamModelAdi}"
             }).ToList();
 
         _lkpCihaz.Properties.DataSource = cihazlar;

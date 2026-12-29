@@ -115,6 +115,7 @@ public class ServisYonetimControl : XtraUserControl, IModulGorunumu
                     s.ServisNo,
                     Tarih = s.PlanlananTarih.ToString("dd.MM.yyyy"),
                     Musteri = s.MusteriCihazi?.Musteri?.GorunenAdGetir() ?? "-",
+                    MusteriTelefon = s.MusteriCihazi?.Musteri?.Telefon ?? "-",
                     Cihaz = $"{s.MusteriCihazi?.SeriNo} ({s.MusteriCihazi?.CihazModeli?.ModelAdi})",
                     Teknisyen = s.Teknisyen?.GorunenAdGetir() ?? "Atanmadı",
                     Islem = s.IslemTuru.ToString(),
