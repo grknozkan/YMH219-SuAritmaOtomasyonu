@@ -39,6 +39,7 @@ public class BakimTahminSonucDto
     public int MusteriCihaziId { get; set; }
     public string SeriNo { get; set; } = string.Empty;
     public string MusteriAdi { get; set; } = string.Empty;
+    public string MusteriTelefon { get; set; } = string.Empty;
     public string CihazModeli { get; set; } = string.Empty;
     public int SonBakimdanGecenGun { get; set; }
     public int GirisTdsPpm { get; set; }

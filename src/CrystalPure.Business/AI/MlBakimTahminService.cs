@@ -152,6 +152,7 @@ public class MlBakimTahminService : IBakimTahminService
             MusteriCihaziId = cihaz.Id,
             SeriNo = cihaz.SeriNo,
             MusteriAdi = cihaz.Musteri?.GorunenAdGetir() ?? $"Müşteri #{cihaz.MusteriId}",
+            MusteriTelefon = cihaz.Musteri?.Telefon ?? "-",
             CihazModeli = cihaz.CihazModeli?.TamModelAdi ?? "Su Arıtma Cihazı",
             SonBakimdanGecenGun = gecenGun,
             GirisTdsPpm = cihaz.SonGirisTdsPpm,
