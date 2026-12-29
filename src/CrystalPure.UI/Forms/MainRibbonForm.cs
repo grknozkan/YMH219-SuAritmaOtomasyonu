@@ -286,6 +286,36 @@ public class MainRibbonForm : RibbonForm
 
     public void ModulAcGenel(string anahtar) => ModulAc(anahtar);
 
+    private void DashboardYonlendir(string modulAnahtari, string? altFiltre)
+    {
+        ModulAc(modulAnahtari);
+
+        if (!_moduller.TryGetValue(modulAnahtari, out var kontrol))
+            return;
+
+        if (kontrol is CihazYonetimControl cihazCtrl && altFiltre == "geciken")
+            cihazCtrl.FiltreSec(1);
+        else if (kontrol is ServisYonetimControl servisCtrl && altFiltre == "acik")
+            servisCtrl.DurumFiltresiSec("Açık İş Emirleri");
+        else if (kontrol is ServisYonetimControl servisCtrl2 && altFiltre == "tamamlandi")
+            servisCtrl2.DurumFiltresiSec("Tamamlandi");
+        else if (kontrol is StokYonetimControl stokCtrl && altFiltre == "kritik")
+            stokCtrl.SadeceKritikFiltrele(true);
+
+        // Sol menüdeki aktif öğeyi de senkronla
+        foreach (var grup in _accordion.Elements)
+        {
+            foreach (var eleman in grup.Elements)
+            {
+                if (eleman.Tag is string tag && tag == modulAnahtari)
+                {
+                    _accordion.SelectedElement = eleman;
+                    return;
+                }
+            }
+        }
+    }
+
     private void ModulAc(string anahtar)
     {
         try
@@ -294,7 +324,7 @@ public class MainRibbonForm : RibbonForm
             {
                 kontrol = anahtar switch
                 {
-                    "dashboard" => new DashboardControl(_session),
+                    "dashboard" => new DashboardControl(_session, DashboardYonlendir),
                     "musteriler" => new MusteriYonetimControl(_session),
                     "cihazlar" => new CihazYonetimControl(_session),
                     "servisler" => new ServisYonetimControl(_session),
@@ -302,7 +332,7 @@ public class MainRibbonForm : RibbonForm
                     "teknisyenler" => new TeknisyenYonetimControl(_session),
                     "ml_risk" => new BakimRiskAnalizControl(_session),
                     "ai_asistan" => new AiAsistanControl(_session),
-                    _ => new DashboardControl(_session)
+                    _ => new DashboardControl(_session, DashboardYonlendir)
                 };
                 kontrol.Dock = DockStyle.Fill;
                 _moduller[anahtar] = kontrol;
