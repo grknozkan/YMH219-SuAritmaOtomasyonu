@@ -76,6 +76,12 @@ public class StokYonetimControl : XtraUserControl, IModulGorunumu
         Controls.Add(ustBar);
     }
 
+    public void SadeceKritikFiltrele(bool sadeceKritik)
+    {
+        _chkSadeceKritik.Checked = sadeceKritik;
+        VerileriYenile();
+    }
+
     public void VerileriYenile()
     {
         try

@@ -80,6 +80,13 @@ public class CihazYonetimControl : XtraUserControl, IModulGorunumu
         Controls.Add(ustBar);
     }
 
+    public void FiltreSec(int filtreIndeksi)
+    {
+        if (filtreIndeksi >= 0 && filtreIndeksi < _cmbFiltre.Properties.Items.Count)
+            _cmbFiltre.SelectedIndex = filtreIndeksi;
+        VerileriYenile();
+    }
+
     public void VerileriYenile()
     {
         try

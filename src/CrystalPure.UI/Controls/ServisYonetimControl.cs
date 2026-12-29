@@ -61,9 +61,9 @@ public class ServisYonetimControl : XtraUserControl, IModulGorunumu
         var btnExcel = UiHelper.ModernButonOlustur("Excel", null, 80);
         btnExcel.Click += (_, _) => UiHelper.ExcelAktar(_grid, "ServisKayitlari");
 
-        _cmbDurumFiltre.Width = 145;
+        _cmbDurumFiltre.Width = 165;
         _cmbDurumFiltre.Margin = new Padding(10, 6, 0, 0);
-        _cmbDurumFiltre.Properties.Items.AddRange(new object[] { "Tüm Durumlar", "Planlandi", "DevamEdiyor", "Tamamlandi", "IptalEdildi" });
+        _cmbDurumFiltre.Properties.Items.AddRange(new object[] { "Tüm Durumlar", "Açık İş Emirleri", "Planlandi", "DevamEdiyor", "Tamamlandi", "IptalEdildi" });
         _cmbDurumFiltre.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
         _cmbDurumFiltre.SelectedIndex = 0;
         _cmbDurumFiltre.SelectedIndexChanged += (_, _) => VerileriYenile();
@@ -80,16 +80,35 @@ public class ServisYonetimControl : XtraUserControl, IModulGorunumu
         Controls.Add(ustBar);
     }
 
+    public void DurumFiltresiSec(string filtreMetni)
+    {
+        var idx = _cmbDurumFiltre.Properties.Items.IndexOf(filtreMetni);
+        if (idx >= 0)
+            _cmbDurumFiltre.SelectedIndex = idx;
+        VerileriYenile();
+    }
+
     public void VerileriYenile()
     {
         try
         {
-            ServisDurumu? filtre = _cmbDurumFiltre.SelectedIndex > 0 &&
-                                   Enum.TryParse<ServisDurumu>(_cmbDurumFiltre.Text, out var d)
-                ? d
-                : null;
+            List<CrystalPure.Core.Entities.ServisKaydi> hamListe;
+            if (_cmbDurumFiltre.Text == "Açık İş Emirleri")
+            {
+                hamListe = _session.ServisKaydiService.TumServisleriGetir(null)
+                    .Where(s => s.Durum is ServisDurumu.Planlandi or ServisDurumu.DevamEdiyor)
+                    .ToList();
+            }
+            else
+            {
+                ServisDurumu? filtre = _cmbDurumFiltre.SelectedIndex > 0 &&
+                                       Enum.TryParse<ServisDurumu>(_cmbDurumFiltre.Text, out var d)
+                    ? d
+                    : null;
+                hamListe = _session.ServisKaydiService.TumServisleriGetir(filtre);
+            }
 
-            var liste = _session.ServisKaydiService.TumServisleriGetir(filtre)
+            var liste = hamListe
                 .Select(s => new
                 {
                     s.Id,
