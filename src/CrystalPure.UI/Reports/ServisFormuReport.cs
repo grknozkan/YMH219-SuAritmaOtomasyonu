@@ -1,4 +1,5 @@
 using System.Drawing.Printing;
+using System.IO;
 using CrystalPure.Core.Entities;
 using CrystalPure.UI.Infrastructure;
 using DevExpress.XtraPrinting;
@@ -28,21 +29,45 @@ public class ServisFormuReport : XtraReport
 
         Bands.AddRange(new Band[] { reportHeader, detail, reportFooter });
 
-        // Başlık Bandı
-        var lblFirma = new XRLabel
+        // Başlık Bandı (CrystalPure Tabela Logosu + Belge Bilgisi)
+        var bannerYol = Path.Combine(AppContext.BaseDirectory, "Assets", "crystalpure_banner.png");
+        if (File.Exists(bannerYol))
         {
-            Text = session.FirmaAdi.ToUpperInvariant(),
-            Font = new Font("Segoe UI Bold", 16f),
-            ForeColor = Color.FromArgb(14, 116, 144),
-            BoundsF = new RectangleF(0, 0, 500, 32)
-        };
-        var lblAltBaslik = new XRLabel
+            var picLogo = new XRPictureBox
+            {
+                ImageUrl = bannerYol,
+                Sizing = ImageSizeMode.ZoomImage,
+                BoundsF = new RectangleF(0, 0, 230, 66)
+            };
+            var lblAltBaslik = new XRLabel
+            {
+                Text = $"{session.FirmaAdi}\n{session.FirmaAdres}\nTel: {session.FirmaTelefon}",
+                Font = new Font("Segoe UI", 8.5f),
+                ForeColor = Color.FromArgb(71, 85, 105),
+                Multiline = true,
+                BoundsF = new RectangleF(240, 6, 280, 56)
+            };
+            reportHeader.Controls.AddRange(new XRControl[] { picLogo, lblAltBaslik });
+        }
+        else
         {
-            Text = $"{session.FirmaAdres}  |  Tel: {session.FirmaTelefon}",
-            Font = new Font("Segoe UI", 9f),
-            ForeColor = Color.FromArgb(71, 85, 105),
-            BoundsF = new RectangleF(0, 34, 520, 20)
-        };
+            var lblFirma = new XRLabel
+            {
+                Text = session.FirmaAdi.ToUpperInvariant(),
+                Font = new Font("Segoe UI Bold", 16f),
+                ForeColor = Color.FromArgb(14, 116, 144),
+                BoundsF = new RectangleF(0, 0, 500, 32)
+            };
+            var lblAltBaslik = new XRLabel
+            {
+                Text = $"{session.FirmaAdres}  |  Tel: {session.FirmaTelefon}",
+                Font = new Font("Segoe UI", 9f),
+                ForeColor = Color.FromArgb(71, 85, 105),
+                BoundsF = new RectangleF(0, 34, 520, 20)
+            };
+            reportHeader.Controls.AddRange(new XRControl[] { lblFirma, lblAltBaslik });
+        }
+
         var lblBelgeNo = new XRLabel
         {
             Text = $"SERVİS FORMU\n{servis.ServisNo}\nTarih: {servis.PlanlananTarih:dd.MM.yyyy}",
@@ -66,7 +91,7 @@ public class ServisFormuReport : XtraReport
             BoundsF = new RectangleF(0, 82, 725, 26)
         };
 
-        reportHeader.Controls.AddRange(new XRControl[] { lblFirma, lblAltBaslik, lblBelgeNo, cizgi, lblDurum });
+        reportHeader.Controls.AddRange(new XRControl[] { lblBelgeNo, cizgi, lblDurum });
 
         // Müşteri & Cihaz Bilgi Tablosu
         var musteri = servis.MusteriCihazi?.Musteri;

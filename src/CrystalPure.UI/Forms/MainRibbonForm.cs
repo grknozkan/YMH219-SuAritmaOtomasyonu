@@ -37,6 +37,10 @@ public class MainRibbonForm : RibbonForm
         WindowState = FormWindowState.Maximized;
         MinimumSize = new Size(1180, 720);
 
+        var icoYol = Path.Combine(AppContext.BaseDirectory, "Assets", "crystalpure.ico");
+        if (File.Exists(icoYol))
+            Icon = new Icon(icoYol);
+
         RibbonOlustur();
         SolMenuVeIcerikOlustur();
         StatusBarOlustur();
@@ -151,12 +155,38 @@ public class MainRibbonForm : RibbonForm
 
     private void SolMenuVeIcerikOlustur()
     {
-        // Sol AccordionControl Navigasyonu
-        _accordion.Dock = DockStyle.Left;
-        _accordion.Width = 235;
+        // Sol Kapsayıcı: Üstte CrystalPure Dükkan Tabela Logosu + Altında AccordionControl
+        var solKapsayici = new PanelControl
+        {
+            Dock = DockStyle.Left,
+            Width = 240,
+            BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+        };
+
+        var bannerYol = Path.Combine(AppContext.BaseDirectory, "Assets", "crystalpure_banner.png");
+        if (File.Exists(bannerYol))
+        {
+            var logoPanel = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 76,
+                BackColor = Color.FromArgb(24, 26, 33),
+                Padding = new Padding(4)
+            };
+            var picLogo = new PictureBox
+            {
+                Dock = DockStyle.Fill,
+                Image = Image.FromFile(bannerYol),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.FromArgb(24, 26, 33)
+            };
+            logoPanel.Controls.Add(picLogo);
+            solKapsayici.Controls.Add(logoPanel);
+        }
+
+        _accordion.Dock = DockStyle.Fill;
         _accordion.ScrollBarMode = ScrollBarMode.Auto;
-        _accordion.ViewType = AccordionControlViewType.HamburgerMenu;
-        _accordion.OptionsHamburgerMenu.DisplayMode = AccordionControlDisplayMode.Inline;
+        _accordion.ViewType = AccordionControlViewType.Standard;
         _accordion.AllowItemSelection = true;
 
         var grpGenel = new AccordionControlElement(ElementStyle.Group) { Text = "OPERASYON MERKEZİ", Expanded = true };
@@ -179,6 +209,8 @@ public class MainRibbonForm : RibbonForm
             if (e.Element?.Tag is string anahtar)
                 ModulAc(anahtar);
         };
+        solKapsayici.Controls.Add(_accordion);
+        solKapsayici.Controls.SetChildIndex(_accordion, 0);
 
         // Sağ Ana İçerik Alanı (Başlık Şeridi + Modül Host)
         var sagKapsayici = new PanelControl { Dock = DockStyle.Fill, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
@@ -202,7 +234,7 @@ public class MainRibbonForm : RibbonForm
         sagKapsayici.Controls.Add(baslikBari);
 
         Controls.Add(sagKapsayici);
-        Controls.Add(_accordion);
+        Controls.Add(solKapsayici);
     }
 
     private static AccordionControlElement MenuElemani(string metin, string anahtar)

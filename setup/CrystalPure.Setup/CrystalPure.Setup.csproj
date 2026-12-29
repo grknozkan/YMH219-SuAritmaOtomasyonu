@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>CrystalPureSetup</AssemblyName>
     <RootNamespace>CrystalPure.Setup</RootNamespace>
+    <ApplicationIcon>crystalpure.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup Condition="Exists('..\..\dist\CrystalPure_Payload.zip')">
